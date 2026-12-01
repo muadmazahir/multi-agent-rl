@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "multi-agent-rl"
+version = "0.1.0"
+description = ""
+authors = ["muad <muad@causalens.com>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.11.0,<3.12.0"
+torch = "^2.2"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.6.0"
+mypy = "^1.11.0"
+pylint = "^3.2.0"
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+# Standalone educational examples intentionally repeat their environment and helpers.
+[tool.pylint.messages_control]
+disable = ["duplicate-code"]
+
+# Keep the complete training update visible in one function.
+[tool.pylint.design]
+max-locals = 20
